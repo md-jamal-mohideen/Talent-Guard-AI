@@ -1,10 +1,10 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import os
+from src.config.paths import CHARTS_PATH
 
-paths = "./artifacts/charts"
 
-from components.data_ingestion import load_data
+from src.components.data_ingestion import load_data
 
 
 def save_bar(series,title,filename,xlabel='',ylabel='count'):
@@ -13,14 +13,14 @@ def save_bar(series,title,filename,xlabel='',ylabel='count'):
     plt.title(title)
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
-    plt.savefig(os.path.join(paths,filename))
+    plt.savefig(os.path.join(CHARTS_PATH,filename))
     plt.close()
 
 def save_hist(series,title,filename,bin=20):
     plt.hist(series,bins=bin)
     plt.title(title)
     plt.xlabel('Age')
-    plt.savefig(os.path.join(paths,filename))
+    plt.savefig(os.path.join(CHARTS_PATH,filename))
     plt.close()
 
 
@@ -28,7 +28,7 @@ def save_hist(series,title,filename,bin=20):
 def save_stacked_bar(crossbar,title,filename):
     crossbar.plot(kind='bar',stacked= True,rot=0)
     plt.title(title)
-    plt.savefig(os.path.join(paths,filename))
+    plt.savefig(os.path.join(CHARTS_PATH,filename))
     plt.close()
 
 

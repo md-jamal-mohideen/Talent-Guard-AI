@@ -1,7 +1,7 @@
 import  pandas as pd
-
+from src.config.paths import DATA_PATH
 def load_data():
-    data = pd.read_csv("Data/Raw/HR-Employee-Attrition.csv")
+    data = pd.read_csv(DATA_PATH/"HR-Employee-Attrition.csv")
     return data
 
 if __name__ == '__main__':
