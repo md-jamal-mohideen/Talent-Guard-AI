@@ -5,7 +5,8 @@ from src.components.eda import eda_basic
 from src.components.visualization import save_charts
 from src.components.feature_selection import select_features
 from src.components.transform import classify_features
-
+from src.components.train_test_split import split_data
+from src.components.preprocessing import encoder_target
 def main():
     data = load_data()
     dataset_check(data)
@@ -13,8 +14,11 @@ def main():
     save_charts(data)
     X,y = select_features(data)
     num,cat,tar=classify_features(data)
-    print(num,cat,tar)
-
+    X_train,X_test,y_train,y_test = split_data(X,y)
+    print(num, cat, tar)
+    y_train,y_test=encoder_target(y_train,y_test)
+    print(y_train)
+    print(y_test)
 
 if __name__=='__main__':
     main()

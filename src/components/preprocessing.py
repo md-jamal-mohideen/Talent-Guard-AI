@@ -1,0 +1,47 @@
+import numpy as np
+import pandas  as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler,OneHotEncoder
+from sklearn.pipeline import Pipeline
+from src.config.paths import DATA_PATH
+from src.config.paths import MODEL_PATH
+import joblib
+
+
+def create_numerical_pipeline():
+    return Pipeline(steps=[
+        ("numerical scaler",StandardScaler())
+
+    ])
+
+def create_categorical_pipeline():
+    return Pipeline(steps=[
+        ('categorical encoder'),OneHotEncoder()
+    ])
+
+def creating_pipeline(numerical,categorical):
+    preprocessing = ColumnTransformer(
+        transformers=[
+            ('numerical',create_numerical_pipeline(),numerical),
+            ('categorical',create_categorical_pipeline(),categorical)
+
+        ]
+
+    )
+    return preprocessing
+
+def preprocess_data(X_train,X_test,numerical,categorical):
+    preprocessor =creating_pipeline(numerical,categorical)
+    X_train= preprocessor.fit_transform(X_train)
+    X_test= preprocessor.transform(X_test)
+    joblib.dump(preprocessor,MODEL_PATH/'preprocessor.pkl')
+    return (X_train,X_test,preprocessor)
+
+def encoder_target(y_train,y_test):
+    mapping={
+        'No':0,
+        'Yes':1,
+    }
+    y_train = y_train.map(mapping)
+    y_test = y_test.map(mapping)
+    return y_train,y_test
