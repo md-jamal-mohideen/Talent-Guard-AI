@@ -8,7 +8,7 @@ def classify_features(data:pd.DataFrame):
         include=['int64','float64']).columns.tolist()
 
     categorical_features = data.select_dtypes(
-        include=['object']).columns.tolist()
+        include=['object','string']).columns.tolist()
 
     categorical_features.remove('Attrition')
     target = 'Attrition'

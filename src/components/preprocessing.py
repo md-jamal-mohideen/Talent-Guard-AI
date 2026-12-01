@@ -39,9 +39,12 @@ def preprocess_data(X_train,X_test,numerical,categorical):
 
 def encoder_target(y_train,y_test):
     mapping={
-        'No':0,
-        'Yes':1,
+
+        'Yes':0,
+        'No': 1,
     }
-    y_train = y_train.map(mapping)
-    y_test = y_test.map(mapping)
+    y_train = y_train.replace(mapping)
+    y_test = y_test.replace(mapping)
+    y_train = y_train.astype("int")
+    y_test = y_test.astype("int")
     return y_train,y_test
