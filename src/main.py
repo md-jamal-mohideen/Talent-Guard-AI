@@ -10,6 +10,11 @@ from src.components.preprocessing import encoder_target, creating_pipeline ,prep
 from src.components.model_factory import get_model
 from src.components.model_training import model_training_pipeline
 from src.components.model_tuner import tune
+from src.components.model_evaluation import evaluate_model
+
+
+
+
 def main():
     data = load_data()
     dataset_check(data)
@@ -33,8 +38,14 @@ def main():
     print(best_model_name,best_model)
 
 
-    tune_results = tune(X_train,y_train)
-    print(tune_results)
+    # tune_results = tune(X_train,y_train)
+    # print(tune_results)
+
+    model_name,model,_,_,_= tune(X_train,y_train).values()
+    results = evaluate_model(model,model_name,X_test,y_test)
+    print(results)
+
+
 
 if __name__=='__main__':
     main()

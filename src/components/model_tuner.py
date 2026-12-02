@@ -86,7 +86,7 @@ def tune(X_train,y_train):
             best_params = current_best_params
             best_model = current_best_model
             best_model_name = model_name
-
+        print(f"{model_name} Completed")
     return {
         'best_model_name':best_model_name,
         'best_model':best_model,
