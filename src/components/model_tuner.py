@@ -1,0 +1,96 @@
+
+import joblib
+
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier, AdaBoostClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GridSearchCV
+
+from sklearn.metrics import (accuracy_score,precision_score,recall_score,f1_score)
+from sklearn.naive_bayes import GaussianNB
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+
+from src.components.model_factory import get_model
+from src.config.paths import MODEL_PATH,REPORTS_PATH
+
+models ={'Random_forest':get_model()['Random-forest-classifier'],
+        'Logistic_regression':get_model()['Logistic Regression'],
+        'Gradient_boosting':get_model()['Gradientboosting'],
+        'Adaboosting':get_model()['Adaboostclassifier'],
+        'Decision_trees':get_model()['DecisionTreeClassifier'],
+        'K_neighbors':get_model()['K_neighbors'],
+        'Gaussian':get_model()['GaussianNB']}
+
+parameter_grid = {
+    'Random_forest':{
+        'n_estimators':[100,200],
+        'max_depth':[10,12]
+    },
+    'Logistic_regression':{
+        'random_state':[42]
+    },
+    'Gradient_boosting':{
+        'max_depth':[5,8],
+        'learning_rate':[0.1,0.2],
+        'n_estimators':[150]
+    },
+    'Adaboosting':{
+        'n_estimators':[100,200],
+        'learning_rate':[0.1,0.2]
+    },
+    'Decision_trees':{
+        'max_depth':[8,10,15]
+
+    },
+    'K_neighbors':{
+        'n_neighbors':[5,7,10]
+    },
+    'Gaussian':{
+        'var_smoothing': [1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4]
+    }
+}
+
+
+
+def tune(X_train,y_train):
+    tuning_results = {}
+    best_model = ''
+    best_score = 0
+    best_model_name = ''
+    best_params = None
+
+    print('Tuning models')
+
+    for model_name,model in models.items():
+        print(f'Tuning model ---- {model_name}')
+        parameter = parameter_grid[model_name]
+        grid_search = GridSearchCV(estimator=model,param_grid=parameter,cv=5,n_jobs=-1)
+        grid_search.fit(X_train,y_train)
+
+
+        current_best_score = grid_search.best_score_
+        current_best_params = grid_search.best_params_
+        current_best_model = grid_search.best_estimator_
+
+
+        tuning_results[model_name] = {
+            'best_model':current_best_model,
+            'best_score': current_best_score,
+            'best_params':current_best_params,
+
+        }
+
+        if current_best_score > best_score:
+            best_score = current_best_score
+            best_params = current_best_params
+            best_model = current_best_model
+            best_model_name = model_name
+
+    return {
+        'best_model_name':best_model_name,
+        'best_model':best_model,
+        'best_score':best_score,
+        'best_params':best_params,
+        'tuning_score':tuning_results
+    }

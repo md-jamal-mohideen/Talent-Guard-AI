@@ -12,11 +12,11 @@ def get_model():
        'Logistic Regression':LogisticRegression(random_state=42,
                                                 max_iter=1000),
 
-       'Random-foresst-classifier': RandomForestClassifier(random_state=42,),
+       'Random-forest-classifier': RandomForestClassifier(random_state=42,),
        'Adaboostclassifier':AdaBoostClassifier(random_state=42),
        'Gradientboosting':GradientBoostingClassifier(random_state=42),
        'DecisionTreeClassifier':DecisionTreeClassifier(random_state=42),
-       'k_neighbors':KNeighborsClassifier(n_neighbors=5),
+       'K_neighbors':KNeighborsClassifier(n_neighbors=5),
        'GaussianNB':GaussianNB()
     }
 

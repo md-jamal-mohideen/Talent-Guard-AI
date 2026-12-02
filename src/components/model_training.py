@@ -25,11 +25,12 @@ def train_model(X_train,y_train,X_test,y_test):
     print('Training starts from here')
     for model_name,model in models.items():
         print('Training model',model_name)
+
         model.fit(X_train,y_train)
-        metrics = evaluate_model(model,X_test,y_test)
+        metrics= evaluate_model(model,X_test,y_test)
         leaderboard.append({'model':model_name,'accuracy':round(metrics['accuracy'],4),
-                        'precision':round(metrics['precision'],4),
-                        'recall':round(metrics['recall'],4),
+                        'precision':round(metrics['precision_score'],4),
+                        'recall':round(metrics['recall_score'],4),
                         'f1':round(metrics['f1'],4)})
 
 
@@ -40,7 +41,7 @@ def train_model(X_train,y_train,X_test,y_test):
 
         print(f'{model_name} completed')
     leaderboard = pd.DataFrame(leaderboard)
-    leaderboard = leaderboard.sort_values(by='f1',asdending=False)
+    leaderboard = leaderboard.sort_values(by='f1',ascending=False)
     leaderboard.reset_index(drop=True,inplace=True)
     return (leaderboard,best_model,best_model_name)
 
@@ -54,3 +55,4 @@ def model_training_pipeline(X_train,y_train,X_test,y_test)  :
     print(leaderboard)
     save_best_model(best_model,best_model_name)
     print('model saved')
+    return leaderboard,best_model,best_model_name
