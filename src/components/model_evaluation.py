@@ -41,7 +41,7 @@ def display_confusion_metrics(y_test,y_pred):
     display_cm.plot()
     plt.title('Confusion Matrix')
     plt.tight_layout()
-    plt.show()
+    # plt.show() # error varuthu i comment panitan error varalana use paniko da
 
 
 def display_roc_curve(y_test,proba,roc_auc):
@@ -51,7 +51,7 @@ def display_roc_curve(y_test,proba,roc_auc):
     plt.plot([0,1],[0,1],ls='--',label='Random classifier')
     plt.legend()
     plt.tight_layout()
-    plt.show()
+    # plt.show() # error varuthu i comment panitan error varalana use paniko da
 
 def evaluate_model(model,
                    model_name,

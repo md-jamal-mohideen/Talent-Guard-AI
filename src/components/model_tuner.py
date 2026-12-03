@@ -65,7 +65,7 @@ def tune(X_train,y_train):
     for model_name,model in models.items():
         print(f'Tuning model ---- {model_name}')
         parameter = parameter_grid[model_name]
-        grid_search = GridSearchCV(estimator=model,param_grid=parameter,cv=5,n_jobs=-1)
+        grid_search = GridSearchCV(estimator=model,param_grid=parameter,cv=5,n_jobs=-1)# -1 dhan varum ana error so 1 ok va -1 na parallel procees 1 na sequential process
         grid_search.fit(X_train,y_train)
 
 

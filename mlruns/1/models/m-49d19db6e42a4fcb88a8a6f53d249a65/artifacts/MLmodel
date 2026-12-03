@@ -1,0 +1,24 @@
+artifact_path: file:///C:/Users/Jamal/PycharmProjects/talent-guard -AI/mlruns/1/models/m-49d19db6e42a4fcb88a8a6f53d249a65/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.12.3
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+mlflow_version: 3.18.0
+model_id: m-49d19db6e42a4fcb88a8a6f53d249a65
+model_size_bytes: 9515
+model_uuid: m-49d19db6e42a4fcb88a8a6f53d249a65
+prompts: null
+run_id: de113b9c14cc40a8968700554623d4e2
+utc_time_created: '2026-12-03 07:56:48.102604'

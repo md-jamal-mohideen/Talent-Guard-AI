@@ -11,7 +11,7 @@ from src.components.model_factory import get_model
 from src.components.model_training import model_training_pipeline
 from src.components.model_tuner import tune
 from src.components.model_evaluation import evaluate_model
-
+from src.components.experiment_tracking import log_experiment
 
 
 
@@ -41,9 +41,10 @@ def main():
     # tune_results = tune(X_train,y_train)
     # print(tune_results)
 
-    model_name,model,_,_,_= tune(X_train,y_train).values()
+    model_name,model,best_score,best_params,tuning_score= tune(X_train,y_train).values()
     results = evaluate_model(model,model_name,X_test,y_test)
-    print(results)
+    #print(results)
+    log_experiment(model,model_name,results)# (inga metrics dhan kudukanum metrics results kulla irukum)
 
 
 
