@@ -13,7 +13,7 @@ def dataset_check(data:pd.DataFrame):
     print('columns of dataframe')
     print(data.columns.tolist())
     print('\n' + '*' * 102)
-    print('Duplicat in dataframe')
+    print('Duplicate in dataframe:\n')
     print(data.duplicated().sum())
     print('\n' + '*' * 102)
     print('Missing values in Dataframe')

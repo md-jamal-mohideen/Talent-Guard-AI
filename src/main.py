@@ -12,7 +12,7 @@ from src.components.model_training import model_training_pipeline
 from src.components.model_tuner import tune
 from src.components.model_evaluation import evaluate_model
 from src.components.experiment_tracking import log_experiment
-
+from src.components.prediction_pipeline import main_pred
 
 
 def main():
@@ -31,7 +31,8 @@ def main():
     print("lalalallalalalal")
     print(pre)
     X_train,X_test,preprocess=preprocess_data(X_train,X_test,num,cat)
-
+    print('='*102)
+    print(num,cat)
     y_train,y_test=encoder_target(y_train,y_test)
 
     leaderboard,best_model,best_model_name = model_training_pipeline(X_train,y_train,X_test, y_test)
@@ -46,6 +47,8 @@ def main():
     #print(results)
     log_experiment(model,model_name,results)# (inga metrics dhan kudukanum metrics results kulla irukum)
 
+
+    main_pred(best_model_name)
 
 
 if __name__=='__main__':
