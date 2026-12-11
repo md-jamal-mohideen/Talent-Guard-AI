@@ -39,13 +39,13 @@ def main():
     print(best_model_name,best_model)
 
 
-    # tune_results = tune(X_train,y_train)
-    # print(tune_results)
+    tune_results = tune(X_train,y_train)
+    print(tune_results)
 
     model_name,model,best_score,best_params,tuning_score= tune(X_train,y_train).values()
     results = evaluate_model(model,model_name,X_test,y_test)
-    #print(results)
-    log_experiment(model,model_name,results)# (inga metrics dhan kudukanum metrics results kulla irukum)
+    print(results)
+    #log_experiment(model,model_name,results)# (inga metrics dhan kudukanum metrics results kulla irukum)
 
 
     main_pred(best_model_name)

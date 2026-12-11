@@ -1,5 +1,5 @@
 import matplotlib
-matplotlib.use("Agg") # edhu illam run pana tkinter la main something issuses varum to avoid use this must use this rahh
+ # edhu illam run pana tkinter la main something issuses varum to avoid use this must use this rahh
 
 import mlflow
 import mlflow.sklearn

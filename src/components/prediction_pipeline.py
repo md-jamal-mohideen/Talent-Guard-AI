@@ -60,12 +60,12 @@ def main_pred(best_mod_name):
     mod_name = model_name(best_mod_name)
     pipe = pred_prob(mod_name)
     prediction,probability = pipe.predict(pd.DataFrame([emp_data]))
-    if prediction == 1 :
+    if prediction == 0 :
         print("Employee likly to Leave ")
-        print('Probability:',probability[1]*100)
+        print('Probability:',probability[0]*100)
     else:
           print("Employee likly to Stay")
-          print(f'Probability,{probability[0]*100:.2f}%')
+          print(f'Probability,{probability[1]*100:.2f}%')
 
 
 

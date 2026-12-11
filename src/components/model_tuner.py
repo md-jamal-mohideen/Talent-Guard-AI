@@ -10,6 +10,8 @@ from sklearn.metrics import (accuracy_score,precision_score,recall_score,f1_scor
 from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
+from imblearn.pipeline import Pipeline
+from imblearn.over_sampling import SMOTE
 
 from src.components.model_factory import get_model
 from src.config.paths import MODEL_PATH,REPORTS_PATH
@@ -24,30 +26,30 @@ models ={'Random_forest':get_model()['Random-forest-classifier'],
 
 parameter_grid = {
     'Random_forest':{
-        'n_estimators':[100,200],
-        'max_depth':[10,12]
+        'model__n_estimators':[100,200],
+        'model__max_depth':[10,12]
     },
     'Logistic_regression':{
-        'random_state':[42]
+        'model__random_state':[42]
     },
     'Gradient_boosting':{
-        'max_depth':[5,8],
-        'learning_rate':[0.1,0.2],
-        'n_estimators':[150]
+        'model__max_depth':[5,8],
+        'model__learning_rate':[0.1,0.2],
+        'model__n_estimators':[150]
     },
     'Adaboosting':{
-        'n_estimators':[100,200],
-        'learning_rate':[0.1,0.2]
+        'model__n_estimators':[100,200],
+        'model__learning_rate':[0.1,0.2]
     },
     'Decision_trees':{
-        'max_depth':[8,10,15]
+        'model__max_depth':[8,10,15]
 
     },
     'K_neighbors':{
-        'n_neighbors':[5,7,10]
+        'model__n_neighbors':[5,7,10]
     },
     'Gaussian':{
-        'var_smoothing': [1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4]
+        'model__var_smoothing': [1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4]
     }
 }
 
@@ -64,8 +66,11 @@ def tune(X_train,y_train):
 
     for model_name,model in models.items():
         print(f'Tuning model ---- {model_name}')
+        model_bal = Pipeline([
+            ('smote',SMOTE(random_state=42)),
+            ('model',model)])
         parameter = parameter_grid[model_name]
-        grid_search = GridSearchCV(estimator=model,param_grid=parameter,cv=5,n_jobs=-1)# -1 dhan varum ana error so 1 ok va -1 na parallel procees 1 na sequential process
+        grid_search = GridSearchCV(estimator=model_bal,param_grid=parameter,cv=5,n_jobs=-1)# -1 dhan varum ana error so 1 ok va -1 na parallel procees 1 na sequential process
         grid_search.fit(X_train,y_train)
 
 

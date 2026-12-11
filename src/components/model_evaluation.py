@@ -28,7 +28,7 @@ def display_metrics(metrics):
         print(f'{metric_name}:{value:.2f}')
 
 def classification_reports(y_test,y_pred)   :
-    reports = classification_report(y_test,y_pred,target_names=['No Attrition','Attrition'],zero_division=0)
+    reports = classification_report(y_test,y_pred,target_names=['Attrition','No Attrition'],zero_division=0)
 
     print(reports)
 
@@ -41,7 +41,7 @@ def display_confusion_metrics(y_test,y_pred):
     display_cm.plot()
     plt.title('Confusion Matrix')
     plt.tight_layout()
-    # plt.show() # error varuthu i comment panitan error varalana use paniko da
+    plt.show() # error varuthu i comment panitan error varalana use paniko da
 
 
 def display_roc_curve(y_test,proba,roc_auc):
@@ -51,7 +51,7 @@ def display_roc_curve(y_test,proba,roc_auc):
     plt.plot([0,1],[0,1],ls='--',label='Random classifier')
     plt.legend()
     plt.tight_layout()
-    # plt.show() # error varuthu i comment panitan error varalana use paniko da
+    plt.show() # error varuthu i comment panitan error varalana use paniko da
 
 def evaluate_model(model,
                    model_name,
