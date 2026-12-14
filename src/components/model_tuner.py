@@ -1,15 +1,5 @@
-
-import joblib
-
-import pandas as pd
-from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier, AdaBoostClassifier
-from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV
 
-from sklearn.metrics import (accuracy_score,precision_score,recall_score,f1_score)
-from sklearn.naive_bayes import GaussianNB
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.tree import DecisionTreeClassifier
 from imblearn.pipeline import Pipeline
 from imblearn.over_sampling import SMOTE
 

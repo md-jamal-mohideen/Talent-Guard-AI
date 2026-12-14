@@ -1,9 +1,8 @@
 import joblib
 import pandas as pd
-from scipy.cluster.hierarchy import leaders
 from sklearn.metrics import (accuracy_score,f1_score,recall_score,precision_score)
 from src.components.model_factory import get_model
-from src.config.paths import (MODEL_PATH,PROJECT_PATH)
+from src.config.paths import (MODEL_PATH, PROJECT_PATH)
 
 
 def evaluate_model(model,X_test,y_test):

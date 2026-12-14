@@ -65,3 +65,5 @@ def evaluate_model(model,
     display_roc_curve(y_test,proba,metrics['ROC AUC'])
 
     return  metrics
+
+

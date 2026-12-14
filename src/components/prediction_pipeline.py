@@ -6,7 +6,7 @@ def model_name(name):
     mod_name = name+'.pkl'
     return mod_name
 class pred_prob:
-    def __init__(self,mod_name):
+    def __init__(self,mod_name="Gradientboosting.pkl"):
         self.model = joblib.load(MODEL_PATH/mod_name)
         self.preprocess = joblib.load(MODEL_PATH/'preprocessor.pkl')
     def predict(self,emp_data:pd.DataFrame):
