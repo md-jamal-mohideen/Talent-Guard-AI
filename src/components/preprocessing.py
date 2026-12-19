@@ -15,7 +15,7 @@ def create_numerical_pipeline():
 
 def create_categorical_pipeline():
     return Pipeline(steps=[
-        ('categorical encoder',OneHotEncoder())
+        ('categorical encoder',OneHotEncoder(handle_unknown="ignore"))
     ])
 
 def creating_pipeline(numerical,categorical):

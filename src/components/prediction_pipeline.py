@@ -24,6 +24,7 @@ def main_pred(best_mod_name):
         'DistanceFromHome': 2,
         'Education': 4,
         'EmployeeCount': 1,
+        'EmployeeNumber': 2,
         'EnvironmentSatisfaction': 4,
         'HourlyRate': 85,
         'JobInvolvement': 4,
